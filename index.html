@@ -1,0 +1,72 @@
+<html>
+  <body>
+    <iframe allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.tiktok.com/player/v1/7409340717182618912?autoplay=1" style="width: 100%; height: 100%; border: none;"></iframe>
+
+    <form action="javascript:play()">
+      <input type="submit" value="Play video" />
+    </form>
+
+    <form action="javascript:pause()">
+      <input type="submit" value="Pause video" />
+    </form>
+
+    <form action="javascript:mute()">
+      <input type="submit" value="Mute video" />
+    </form>
+
+    <form action="javascript:unmute()">
+      <input type="submit" value="Unmute video" />
+    </form>
+
+    <form action="javascript:seekTo(currentTime)">
+      <label for="fname">Seek to:</label><br />
+      <input type="text" id="currentTime" name="currentTime" value="0" /><br />
+      <input type="submit" value="Submit" />
+    </form>
+
+    <br />
+
+    <script>
+      // Receive messages
+      window.addEventListener('message', (event) => {
+        console.log(event);
+      });
+
+      // Send messages
+      function play() {
+        const iframe = document.querySelector('iframe');
+        iframe.contentWindow.postMessage({ type: 'play', 'x-tiktok-player': true }, '*');
+      }
+
+      function pause() {
+        const iframe = document.querySelector('iframe');
+        iframe.contentWindow.postMessage({ type: 'pause', 'x-tiktok-player': true }, '*');
+      }
+
+      function seekTo(currentTime) {
+        const iframe = document.querySelector('iframe');
+        console.log(currentTime.value, 'currentTime')
+        iframe.contentWindow.postMessage(
+          { type: 'seekTo', value: Number(currentTime.value), 'x-tiktok-player': true },
+          '*',
+        );
+      }
+
+      function mute() {
+        const iframe = document.querySelector('iframe');
+        iframe.contentWindow.postMessage({ type: 'mute', 'x-tiktok-player': true }, '*');
+      }
+
+      function unmute() {
+        const iframe = document.querySelector('iframe');
+        iframe.contentWindow.postMessage({ type: 'unMute', 'x-tiktok-player': true }, '*');
+      }
+
+      // Receive messages
+      window.addEventListener('message', (event) => {
+        // do something
+        console.log(event, 'event®')
+      });
+    </script>
+  </body>
+</html>
